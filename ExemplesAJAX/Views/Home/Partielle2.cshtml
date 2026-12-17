@@ -1,0 +1,11 @@
+@model Partielle2DTO
+@* =====================================================================
+   S21 Labo 2 - PARTIE 2 : Vue partielle dynamique
+   Reçoit un objet Partielle2DTO envoyé par l'action Home/Partielle2
+   Affiche un paragraphe <p> pour chaque itération de 1 jusqu'à Model.Qty
+   ===================================================================== *@
+@for (int i = 1; i <= Model.Qty; i++)
+{
+    @* Affiche le texte suivi du numéro d'itération (ex. "Exemple de texte - 1") *@
+    <p>@Model.Texte - @i</p>
+}

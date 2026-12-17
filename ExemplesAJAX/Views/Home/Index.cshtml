@@ -1,17 +1,58 @@
-﻿@{
+@{
     ViewData["Title"] = "Home Page";
 }
 
-@section Scripts{
+@* =====================================================================
+   S21 Labo 2 - PARTIES 1 & 2 : Scripts AJAX avec jQuery
+   Placé dans @section Scripts pour s'exécuter après la construction du HTML
+   (jQuery est déjà chargé dans le <head> de Views/Shared/_Layout.cshtml)
+   ===================================================================== *@
+@section Scripts {
     <script>
-        // TODO: Écrire votre script
+        // --- PARTIE 1 : Charger la 1re vue partielle dès l'ouverture de la page ---
+        // Aucun événement requis : $.get s'exécute directement au chargement du script
+        $.get("/Home/Partielle", function (x) {
+            // Fonction de callback : insère le HTML retourné dans le div #partielle1
+            $("#partielle1").html(x);
+        });
+
+        // --- PARTIE 2 : Charger la 2e vue partielle en envoyant les valeurs des inputs ---
+        // Appelée par l'attribut onclick du bouton "AJAX avec data"
+        function chargerPartielle2() {
+            // Créer l'objet JS avec les propriétés qty et texte attendues par Partielle2DTO
+            let data = {
+                qty: $("#qty").val(),     // Lire la valeur du champ numérique (id="qty")
+                texte: $("#texte").val()  // Lire la valeur du champ texte (id="texte")
+            };
+
+            // Vérifier dans la console du navigateur (F12) que l'objet contient les bonnes valeurs
+            console.log(data);
+
+            // Envoyer une requête GET vers /Home/Partielle2 en passant l'objet data en paramètres
+            $.get("/Home/Partielle2", data, function (x) {
+                // Insérer le HTML généré (les paragraphes <p>) dans le 2e div #partielle2
+                $("#partielle2").html(x);
+            });
+        }
     </script>
 }
 
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
-    <!--Utiliser ce div pour afficher la 1ere vue partielle-->
-    <div></div>
-    <!--Utiliser ce div pour afficher la 2e vue partielle-->
-    <div></div>
+
+    <!-- PARTIE 1 : Conteneur ciblé par id="partielle1" pour afficher Views/Home/Partielle.cshtml -->
+    <div id="partielle1"></div>
+
+    <!-- PARTIE 2 : Formulaire (input texte, input nombre et bouton) pour l'appel AJAX avec données -->
+    <div>
+        <!-- Champ texte lu par $("#texte").val() -->
+        <input id="texte" type="text" value="Exemple de texte" />
+        <!-- Champ numérique lu par $("#qty").val() -->
+        <input id="qty" type="number" value="3" min="0" />
+        <!-- Bouton qui déclenche la fonction JS chargerPartielle2() au clic -->
+        <button type="button" onclick="chargerPartielle2()">AJAX avec data</button>
+    </div>
+
+    <!-- PARTIE 2 : Conteneur ciblé par id="partielle2" pour afficher Views/Home/Partielle2.cshtml -->
+    <div id="partielle2"></div>
 </div>
